@@ -1,5 +1,5 @@
 <?php
-    include 'koneksi.php';
+    include 'Koneksi.php';
 ?>
 <!DOCTYPE html>
 <html>
