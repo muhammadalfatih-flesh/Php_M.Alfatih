@@ -1,9 +1,7 @@
-
 <?php
 include 'koneksi2.php';
 
-$query = "SELECT * FROM user";
-$hasil = mysqli_query($koneksi, $query);
+$hasil = mysqli_query($koneksi, "SELECT * FROM user");
 ?>
 
 <!DOCTYPE html>
@@ -20,13 +18,16 @@ $hasil = mysqli_query($koneksi, $query);
 
         th, td {
             border: 1px solid black;
-            padding: 10px;
-            text-align: center;
-        }
-
+            padding: 10px;                                                  text-align: center;
+        }                                                       
         th {
             background-color: #1a237e;
             color: white;
+        }
+
+        .aksi a {
+            display: block;
+            margin: 5px 0;
         }
     </style>
 </head>
@@ -50,21 +51,24 @@ $hasil = mysqli_query($koneksi, $query);
         <?php
         if ($hasil && mysqli_num_rows($hasil) > 0) {
             while ($baris = mysqli_fetch_assoc($hasil)) {
-        ?>
+              ?>
 
         <tr>
             <td><?php echo $baris['id_user']; ?></td>
-
-<td><?php echo $baris['username']; ?></td>
+            <td><?php echo $baris['username']; ?></td>
             <td><?php echo $baris['role']; ?></td>
-            <td>
-                <a href="hapus.php?id=<?php echo $baris['id_use>
-                   onclick="return confirm('Yakin ingin menghap>
+
+            <td class="aksi">
+                <a href="edit_user.php?id=<?php echo $baris['id_user']; ?>">
+                    Edit
+                </a>
+
+                <a href="hapus.php?id=<?php echo $baris['id_user']; ?>"
+                   onclick="return confirm('Yakin ingin menghapus data ini?')">
                     Hapus
                 </a>
             </td>
         </tr>
-
         <?php
             }
         } else {
@@ -74,11 +78,11 @@ $hasil = mysqli_query($koneksi, $query);
             <td colspan="4">Belum ada data pengguna.</td>
         </tr>
 
-        <?php
-        }
+        <?php                                                           }
         ?>
 
     </table>
 
 </body>
 </html>
+
