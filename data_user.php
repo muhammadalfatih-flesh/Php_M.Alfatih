@@ -17,9 +17,11 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM user");
         }
 
         th, td {
-            border: 1px solid black;
-            padding: 10px;                                                  text-align: center;
-        }                                                       
+          border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
         th {
             background-color: #1a237e;
             color: white;
@@ -33,7 +35,7 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM user");
 </head>
 
 <body>
-
+  
     <h2>Daftar Pengguna Sistem RPL</h2>
 
     <a href="tambah_user.php">Tambah User Baru</a>
@@ -51,8 +53,8 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM user");
         <?php
         if ($hasil && mysqli_num_rows($hasil) > 0) {
             while ($baris = mysqli_fetch_assoc($hasil)) {
-              ?>
-
+        ?>
+              
         <tr>
             <td><?php echo $baris['id_user']; ?></td>
             <td><?php echo $baris['username']; ?></td>
@@ -69,7 +71,8 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM user");
                 </a>
             </td>
         </tr>
-        <?php
+
+      <?php
             }
         } else {
         ?>
@@ -78,11 +81,11 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM user");
             <td colspan="4">Belum ada data pengguna.</td>
         </tr>
 
-        <?php                                                           }
+        <?php
+        }
         ?>
 
     </table>
 
 </body>
 </html>
-
